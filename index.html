@@ -28,10 +28,24 @@ h2{font-size:clamp(30px,4vw,44px)}
 .btn.lime{background:var(--lime);border-color:var(--lime);color:#0c1235}
 a:focus-visible,button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
 .n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg i{position:absolute;display:block;animation:drift var(--d,18s) ease-in-out infinite;animation-delay:var(--dl,0s);opacity:var(--o,.5)}
+@keyframes drift{0%,100%{transform:translate(0,0) rotate(var(--r0,0deg))}50%{transform:translate(var(--dx,30px),var(--dy,-40px)) rotate(var(--r1,20deg))}}
+.bg .ring{border:2px solid var(--c);border-radius:50%}
+.bg .dot{border-radius:50%;background:var(--c)}
+.bg .play{width:0;height:0;border-style:solid;border-width:var(--s) 0 var(--s) calc(var(--s)*1.7);border-color:transparent transparent transparent var(--c)}
+.bg .film{border:2px solid var(--c);border-radius:8px;background:repeating-linear-gradient(90deg,transparent 0 10px,color-mix(in srgb,var(--c) 40%,transparent) 10px 14px) top/100% 8px no-repeat,repeating-linear-gradient(90deg,transparent 0 10px,color-mix(in srgb,var(--c) 40%,transparent) 10px 14px) bottom/100% 8px no-repeat}
+.bg .capb{height:10px;border-radius:6px;background:var(--c)}
+nav,header,section,footer{position:relative;z-index:1}
+nav{position:sticky}
+.float{animation:fl2 8s ease-in-out infinite;animation-delay:var(--fd,0s)}
+@keyframes fl2{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.float:hover{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div class="bg" id="bg" aria-hidden="true"></div>
 
 <style>
 nav{position:sticky;top:0;z-index:20;background:var(--blue);color:#fff}
@@ -46,7 +60,7 @@ nav .btn{min-height:40px;padding:0 16px}
 <nav><div class="wrap"><b>Muzzamil Ilyas</b><span class="links"><a href="#channels">Channels</a><a href="#client">Client work</a><a href="#shorts">Shorts</a><a href="#services">Services</a></span><a class="btn lime" href="#contact">Hire me</a></div></nav>
 
 <style>
-.hero{background:var(--blue);color:#fff;padding-top:clamp(24px,4vw,56px);padding-bottom:clamp(40px,5vw,72px);overflow:hidden}
+.hero{background:color-mix(in srgb,var(--blue) 86%,transparent);color:#fff;padding-top:clamp(24px,4vw,56px);padding-bottom:clamp(40px,5vw,72px);overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
 .hero h1{font-size:clamp(40px,5.6vw,66px)}
 .hero h1 em{font-style:normal;color:var(--lime)}
@@ -107,6 +121,8 @@ nav .btn{min-height:40px;padding:0 16px}
 
 <style>
 .figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.figs div{animation:fl2 9s ease-in-out infinite}
+.figs div:nth-child(2){animation-delay:-2s}.figs div:nth-child(3){animation-delay:-4s}.figs div:nth-child(4){animation-delay:-6s}
 .figs div{border-top:3px solid var(--ink);padding-top:10px}
 .figs b{display:block;font-family:Sora,sans-serif;font-size:clamp(30px,4vw,46px);line-height:1}
 .figs span{color:var(--mute);font-size:15px}
@@ -117,11 +133,16 @@ nav .btn{min-height:40px;padding:0 16px}
  <div><b class="n">73</b><span>videos published</span></div>
  <div><b class="n">3</b><span>YouTube channels I run</span></div>
  <div><b class="n">29K</b><span>views on my top Short</span></div>
-</div></section>
+</div><div class="wrap"><p class="asof">Stats as of 4 December 2026 · all three channels are still growing every day.</p></div></section>
 
 <style>
 .chs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
-.ch{display:flex;flex-direction:column;gap:12px;padding:22px;border-radius:22px;background:var(--soft);border:1px solid var(--line);text-decoration:none;transition:transform .25s}
+.ch{display:flex;flex-direction:column;gap:12px;padding:22px;border-radius:22px;background:color-mix(in srgb,var(--soft) 85%,transparent);border:1px solid var(--line);text-decoration:none;transition:transform .25s}
+.ch .since{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--mute)}
+.ch .grow{display:inline-flex;align-items:center;gap:6px;background:var(--lime);color:#0c1235;font-weight:600;border-radius:999px;padding:2px 10px}
+.ch .grow::before{content:"";width:7px;height:7px;border-radius:50%;background:#0c1235;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+.asof{margin:14px 0 0;color:var(--mute);font-size:14px}
 .ch:hover{transform:translateY(-4px)}
 .ch .top{display:flex;align-items:center;gap:12px}
 .ch .ic{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-family:Sora,sans-serif;font-weight:800;font-size:18px;color:#fff;background:var(--c)}
@@ -138,14 +159,15 @@ nav .btn{min-height:40px;padding:0 16px}
  <h2>Channels I build and run myself</h2>
  <p class="lead">Each channel is a different style, audience and language. I do every step on all three.</p>
  <div class="chs">
-  <a class="ch" href="https://www.youtube.com/@Salam-Kids-TV" style="--c:#16a36a"><div class="top"><span class="ic">SK</span><div><h3>Salam Kids TV</h3><span class="h">@Salam-Kids-TV</span></div></div><p>Animated Islamic stories, duas and good manners for children, in Urdu with English titles. Mostly Shorts, plus longer stories.</p><div class="st"><div><b class="n">111K+</b><span>views</span></div><div><b class="n">44</b><span>videos</span></div><div><b class="n">287</b><span>subscribers</span></div></div><span class="go">Open channel →</span></a>
-  <a class="ch" href="https://www.youtube.com/@The_History_Explainer1" style="--c:#b8742a"><div class="top"><span class="ic">HE</span><div><h3>The History Explainer</h3><span class="h">@The_History_Explainer1</span></div></div><p>Urdu and Hindi history documentaries of 11 to 23 minutes, each cut into several Shorts with one surprising fact.</p><div class="st"><div><b class="n">8.3K</b><span>views</span></div><div><b class="n">28</b><span>videos</span></div><div><b class="n">84</b><span>subscribers</span></div></div><span class="go">Open channel →</span></a>
-  <a class="ch" href="https://www.youtube.com/@Muzi-Explains" style="--c:#1d3cff"><div class="top"><span class="ic">ME</span><div><h3>Muzi Explains</h3><span class="h">@Muzi-Explains</span></div></div><p>New English channel: big topics explained with stick-figure animation, starting with the full history of Lamborghini.</p><div class="st"><div><b class="n">170</b><span>views</span></div><div><b class="n">1</b><span>video</span></div><div><b class="n">16 min</b><span>runtime</span></div></div><span class="go">Open channel →</span></a>
+  <a class="ch float" href="https://www.youtube.com/@Salam-Kids-TV" style="--c:#16a36a"><div class="top"><span class="ic">SK</span><div><h3>Salam Kids TV</h3><span class="h">@Salam-Kids-TV</span></div></div><div class="since"><span>First video: 17 Nov 2026</span><span class="grow">Still growing</span></div><p>Animated Islamic stories, duas and good manners for children, in Urdu with English titles. Mostly Shorts, plus longer stories.</p><div class="st"><div><b class="n">111K+</b><span>views</span></div><div><b class="n">44</b><span>videos</span></div><div><b class="n">290</b><span>subscribers</span></div></div><span class="go">Open channel →</span></a>
+  <a class="ch float" href="https://www.youtube.com/@The_History_Explainer1" style="--c:#b8742a"><div class="top"><span class="ic">HE</span><div><h3>The History Explainer</h3><span class="h">@The_History_Explainer1</span></div></div><div class="since"><span>First video: 11 Oct 2026</span><span class="grow">Still growing</span></div><p>Urdu and Hindi history documentaries of 11 to 23 minutes, each cut into several Shorts with one surprising fact.</p><div class="st"><div><b class="n">8.3K</b><span>views</span></div><div><b class="n">28</b><span>videos</span></div><div><b class="n">84</b><span>subscribers</span></div></div><span class="go">Open channel →</span></a>
+  <a class="ch float" href="https://www.youtube.com/@Muzi-Explains" style="--c:#1d3cff"><div class="top"><span class="ic">ME</span><div><h3>Muzi Explains</h3><span class="h">@Muzi-Explains</span></div></div><div class="since"><span>First video: 15 Nov 2026</span><span class="grow">Still growing</span></div><p>New English channel: big topics explained with stick-figure animation, starting with the full history of Lamborghini.</p><div class="st"><div><b class="n">170</b><span>views</span></div><div><b class="n">1</b><span>video</span></div><div><b class="n">16 min</b><span>runtime</span></div></div><span class="go">Open channel →</span></a>
  </div>
+ <p class="asof">Views and subscribers as of 4 December 2026. Open a channel to see today's live numbers.</p>
 </div></section>
 
 <style>
-.client{background:var(--blue);color:#fff}
+.client{background:color-mix(in srgb,var(--blue) 88%,transparent);color:#fff}
 .client .lead{color:#dfe4ff}
 .reels{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(200px,22vw,250px);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 16px;margin-top:26px}
 .reel{scroll-snap-align:start;display:flex;flex-direction:column;gap:10px}
@@ -189,7 +211,7 @@ nav .btn{min-height:40px;padding:0 16px}
 .lv b{font-weight:600;line-height:1.3}
 .lv span{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-top:auto}
 </style>
-<section class="band" style="background:var(--soft)"><div class="wrap">
+<section class="band" style="background:color-mix(in srgb,var(--soft) 70%,transparent)"><div class="wrap">
  <h2>Long-form documentaries and explainers</h2>
  <p class="lead">Scripted, voiced and edited by me with AI-generated visuals.</p>
  <div class="lf" id="lf"></div>
@@ -212,9 +234,9 @@ nav .btn{min-height:40px;padding:0 16px}
 <section class="band" id="services"><div class="wrap">
  <h2>What I can do for your team</h2>
  <div class="svc">
-  <article style="--c:var(--blue)"><i></i><h3>AI video production</h3><p>A topic or brief becomes a finished video: script, AI images and clips with consistent characters, voiceover, music and final edit.</p></article>
-  <article style="--c:var(--coral)"><i></i><h3>Reels, Shorts and ads</h3><p>Vertical edits with a two-second hook, word-timed captions, graphics and a clear call to action, plus ad cuts ready for Meta.</p></article>
-  <article style="--c:#16a36a"><i></i><h3>Long-form and kids content</h3><p>Documentaries, explainers and animated kids stories in Urdu, Hindi or English, set up correctly for YouTube.</p></article>
+  <article class="float" style="--fd:-2s;--c:var(--blue)"><i></i><h3>AI video production</h3><p>A topic or brief becomes a finished video: script, AI images and clips with consistent characters, voiceover, music and final edit.</p></article>
+  <article class="float" style="--fd:-2s;--c:var(--coral)"><i></i><h3>Reels, Shorts and ads</h3><p>Vertical edits with a two-second hook, word-timed captions, graphics and a clear call to action, plus ad cuts ready for Meta.</p></article>
+  <article class="float" style="--fd:-2s;--c:#16a36a"><i></i><h3>Long-form and kids content</h3><p>Documentaries, explainers and animated kids stories in Urdu, Hindi or English, set up correctly for YouTube.</p></article>
  </div>
  <div class="tools"><span>Kling AI</span><span>Higgsfield</span><span>Dreamina</span><span>OpenArt</span><span>Google Flow</span><span>Google Vids</span><span>CapCut</span><span>Gemini</span><span>Claude</span><span>Meta Business Suite</span><span>Meta Ads</span><span>YouTube Studio</span></div>
  <ol class="steps">
@@ -228,7 +250,7 @@ nav .btn{min-height:40px;padding:0 16px}
 </div></section>
 
 <style>
-.contact{background:var(--blue);color:#fff}
+.contact{background:color-mix(in srgb,var(--blue) 88%,transparent);color:#fff}
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:start}
 .contact p{color:#dfe4ff;margin:12px 0 0;max-width:50ch}
 .cl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -245,28 +267,29 @@ footer{padding:20px max(5vw,16px);background:var(--blue);color:#c3cbff;font-size
   <li><span>Email</span><b>memuzamil47@gmail.com</b><button class="copy" type="button" data-c="memuzamil47@gmail.com">Copy</button></li>
   <li><span>Phone / WhatsApp</span><b class="n">+92 349 5152126</b><button class="copy" type="button" data-c="+923495152126">Copy</button></li>
   <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/iammib">linkedin.com/in/iammib</a></li>
-  <li><span>Instagram</span><a href="https://www.instagram.com/mindofbajwa/">@mindofbajwa</a></li>
+  <li><span>Instagram</span><a href="https://www.instagram.com/mindofbajwa.ai/">@mindofbajwa.ai</a></li>
   <li><span>TikTok</span><a href="https://www.tiktok.com/@mindofbajwa.ai">@mindofbajwa.ai</a></li>
  </ul>
 </div></section>
-<footer><div class="wrap">Muzzamil Ilyas · AI video editor and content creator · View counts as of 3 December 2026. Client reels shown with Your Edu Connect's work for portfolio purposes.</div></footer>
+<footer><div class="wrap">Muzzamil Ilyas · AI video editor and content creator · Stats as of 4 December 2026. Client reels shown with Your Edu Connect's work for portfolio purposes.</div></footer>
 
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const REELS=[["visa-chances","Is saal visa chances","Trail reel"],["lmia-job-offer","Breaking news: LMIA job offer","Canada work reel"],["canada-pr","2027 mein Canada PR","Canada PR campaign"],["group-tour","Group tours ka faida","Group tour campaign"],["study-abroad","Study abroad journey se pehle","Study abroad campaign"],["visit-visa-ad","Visa lag jayega?","Visit visa Meta ad"]];
-document.getElementById("reels").innerHTML=REELS.map(r=>`<div class="reel"><div class="fr"><video controls preload="none" playsinline poster="media/${r[0]}.jpg" src="media/${r[0]}.mp4"></video></div><b>${esc(r[1])}</b><span>${esc(r[2])}</span></div>`).join("");
+document.getElementById("reels").innerHTML=REELS.map(r=>`<div class="reel float" style="--fd:-${(Math.random()*6).toFixed(1)}s"><div class="fr"><video controls preload="none" playsinline poster="media/${r[0]}.jpg" src="media/${r[0]}.mp4"></video></div><b>${esc(r[1])}</b><span>${esc(r[2])}</span></div>`).join("");
 const rl=document.getElementById("reels");const st=()=>rl.querySelector(".reel").offsetWidth+18;
 document.getElementById("rp").addEventListener("click",()=>rl.scrollBy({left:-st(),behavior:"smooth"}));
 document.getElementById("rn").addEventListener("click",()=>rl.scrollBy({left:st(),behavior:"smooth"}));
 rl.addEventListener("keydown",e=>{if(e.key==="ArrowRight")rl.scrollBy({left:st(),behavior:"smooth"});if(e.key==="ArrowLeft")rl.scrollBy({left:-st(),behavior:"smooth"})});
 const SH=[["yLKplDnHE2k","29K","How to control anger in Islam","Salam Kids TV","#0f8a5a","#3ccf91"],["pWYkjrPPCJM","26K","Why we do wuzu before namaz","Salam Kids TV","#0b6f8a","#3cb8cf"],["unOoBJgbqlQ","25K","Always knock before entering","Salam Kids TV","#6a3fd0","#a98bff"],["ofva0sWDy14","21K","Safar ki dua zaroor parhein","Salam Kids TV","#d0533f","#ff9a6b"],["A5Smu0FX1AI","12K","Before sleeping sunnah and dua","Salam Kids TV","#1d3cff","#6f86ff"],["rdcbmUO7_Y8","6.7K","Be kind to your neighbours","Salam Kids TV","#0f8a5a","#9be15d"],["IOXkwl4M5Bo","1.3K","Jab Europe ne ek ghari ko jaadu samajh liya","The History Explainer","#8a5a1f","#e0a85a"],["9Ew7OT-Hc8M","1.2K","1 ghante mein 60 minute hi kyun?","The History Explainer","#5a3f8a","#b08be0"]];
-document.getElementById("sg").innerHTML=SH.map(s=>`<a class="sh" style="--a:${s[4]};--b:${s[5]}" href="https://www.youtube.com/shorts/${esc(s[0])}"><span class="pl"></span><b class="n">${esc(s[1])}</b><p>${esc(s[2])}</p><small>${esc(s[3])} · views</small></a>`).join("");
+document.getElementById("sg").innerHTML=SH.map(s=>`<a class="sh float" style="--fd:-${(Math.random()*6).toFixed(1)}s;--a:${s[4]};--b:${s[5]}" href="https://www.youtube.com/shorts/${esc(s[0])}"><span class="pl"></span><b class="n">${esc(s[1])}</b><p>${esc(s[2])}</p><small>${esc(s[3])} · views</small></a>`).join("");
 const LF=[["87Nu4NQoXSo","Mishmish Kahan Gayi? Bachon ki Islamic kahani","Salam Kids TV","5:07"],["UOiwAylqY5Y","The entire history of Lamborghini in 16 minutes","Muzi Explains","15:53"],["fwgcwBM3l9c","Indus Valley Civilization: dunya ki sab se bari tehzeeb","The History Explainer","22:35"],["nQG04OtD2MM","California Gold Rush 1848","The History Explainer","20:37"],["Uf2V_vc46dc","The History of Tea","The History Explainer","18:45"],["-GSAkT_ncd4","History of Mirrors","The History Explainer","15:44"],["n1hjwbvhBsA","The History of Money","The History Explainer","14:01"],["nv6y3pTt1VA","The History of Time","The History Explainer","11:49"]];
-document.getElementById("lf").innerHTML=LF.map(v=>`<a class="lv" href="https://www.youtube.com/watch?v=${esc(v[0])}"><b>${esc(v[1])}</b><span><em style="font-style:normal">${esc(v[2])}</em><i class="n" style="font-style:normal">${esc(v[3])}</i></span></a>`).join("");
+document.getElementById("lf").innerHTML=LF.map(v=>`<a class="lv float" style="--fd:-${(Math.random()*6).toFixed(1)}s" href="https://www.youtube.com/watch?v=${esc(v[0])}"><b>${esc(v[1])}</b><span><em style="font-style:normal">${esc(v[2])}</em><i class="n" style="font-style:normal">${esc(v[3])}</i></span></a>`).join("");
 document.getElementById("hb").innerHTML=[28,35,30,44,40,52,60,100].map(h=>`<i style="height:${h}%"></i>`).join("");
 let sd=11;const rn=()=>(sd=sd*16807%2147483647)/2147483647;
 document.getElementById("wv").innerHTML=Array.from({length:30},(_,k)=>{const h=4+rn()*24;return `<rect x="${k*4}" y="${15-h/2}" width="2.4" height="${h}" rx="1" fill="#3ccf91"/>`}).join("");
+{const bg=document.getElementById("bg");const cols=["#c8ff3d","#ff5d4a","#6f86ff","#3ccf91","#ffd23d"];let q=29;const R=()=>(q=q*16807%2147483647)/2147483647;const kinds=["ring","dot","play","film","capb","ring","play","dot"];let h="";for(let k=0;k<34;k++){const t=kinds[k%kinds.length],c=cols[Math.floor(R()*cols.length)],x=R()*100,y=R()*100,sz=14+R()*46;let st=`left:${x}%;top:${y}%;--c:${c};--d:${14+R()*16}s;--dl:-${R()*20}s;--dx:${(R()*120-60).toFixed(0)}px;--dy:${(R()*120-60).toFixed(0)}px;--r0:${(R()*40-20).toFixed(0)}deg;--r1:${(R()*80-40).toFixed(0)}deg;--o:${(.22+R()*.3).toFixed(2)};`;if(t==="ring")st+=`width:${sz}px;height:${sz}px;`;if(t==="dot")st+=`width:${(sz/3).toFixed(0)}px;height:${(sz/3).toFixed(0)}px;`;if(t==="play")st+=`--s:${(sz/3).toFixed(0)}px;`;if(t==="film")st+=`width:${(sz*1.8).toFixed(0)}px;height:${(sz*1.1).toFixed(0)}px;`;if(t==="capb")st+=`width:${(sz*2).toFixed(0)}px;`;h+=`<i class="${t}" style="${st}"></i>`}bg.innerHTML=h}
 document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(b.dataset.c);b.textContent="Copied"}catch(e){b.textContent="Select to copy"}setTimeout(()=>b.textContent="Copy",1800)}));
 }
 </script>
